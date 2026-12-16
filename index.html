@@ -498,7 +498,14 @@
             <g transform="translate(270 218)">
               <circle cx="0" cy="0" r="106" fill="none" stroke="#1e3f6e" stroke-width="2"/>
               <circle cx="0" cy="0" r="88" fill="none" stroke="#28528d" stroke-width="1.5" stroke-dasharray="4 6"/>
-              <circle cx="0" cy="0" r="64" fill="rgba(19,44,80,0.65)" stroke="#224578" stroke-width="1"/>
+
+              <!-- Heading Pointer at 042 deg -->
+              <g transform="rotate(42)">
+                <line x1="0" y1="-68" x2="0" y2="-96" stroke="#fbbf24" stroke-width="2.5"/>
+                <polygon points="0,-105 8,-86 -8,-86" fill="#fbbf24"/>
+              </g>
+
+              <circle cx="0" cy="0" r="68" fill="#0d2240" stroke="#224578" stroke-width="1.5"/>
 
               <!-- Cardinal Labels -->
               <text x="0" y="-116" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">N</text>
@@ -506,15 +513,9 @@
               <text x="0" y="124" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">S</text>
               <text x="-120" y="4" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">W</text>
 
-              <!-- Heading Pointer at 042 deg -->
-              <g transform="rotate(42)">
-                <line x1="0" y1="0" x2="0" y2="-96" stroke="#fbbf24" stroke-width="2.5"/>
-                <polygon points="0,-105 8,-86 -8,-86" fill="#fbbf24"/>
-              </g>
-
               <!-- Center Digital Heading Readout -->
               <text x="0" y="-6" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">TARGET HDG</text>
-              <text x="0" y="22" text-anchor="middle" fill="#ffffff" font-family="Chakra Petch, sans-serif" font-size="30" font-weight="700">HDG 042&deg;</text>
+              <text x="0" y="20" text-anchor="middle" fill="#ffffff" font-family="Chakra Petch, sans-serif" font-size="22" font-weight="700">HDG 042&deg;</text>
             </g>
 
             <!-- Bottom Telemetry Cards -->

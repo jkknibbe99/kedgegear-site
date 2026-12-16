@@ -220,7 +220,7 @@ dl {
 }
 
 .brand-logo {
-  height: 44px;
+  height: 36px;
   width: auto;
 }
 
@@ -251,6 +251,10 @@ dl {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+}
+
+.header-actions .btn {
+  display: none;
 }
 
 .nav-toggle {
@@ -1204,6 +1208,16 @@ dl {
 }
 
 /* Responsive Breakpoints */
+@media (min-width: 540px) {
+  .brand-logo {
+    height: 44px;
+  }
+
+  .header-actions .btn {
+    display: inline-flex;
+  }
+}
+
 @media (min-width: 768px) {
   .capability-grid {
     grid-template-columns: repeat(4, 1fr);
@@ -1234,7 +1248,8 @@ dl {
     display: block;
   }
 
-  .nav-toggle {
+  .nav-toggle,
+  .mobile-drawer {
     display: none;
   }
 
