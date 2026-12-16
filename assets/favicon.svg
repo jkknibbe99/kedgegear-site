@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560">
+  <rect width="560" height="560" rx="120" fill="#132c50"/>
+  <g transform="translate(280 280) scale(0.88) translate(-500 -300)">
+    <g fill="#ffffff">
+      <circle cx="500" cy="300" r="200" fill="none" stroke="#ffffff" stroke-width="28.00"/>
+      <path d="M0.00 -264.00L17.00 -214.00L0.00 -150.00L-17.00 -214.00Z" transform="translate(500 300) rotate(0)"/>
+      <path d="M0.00 -264.00L17.00 -214.00L0.00 -150.00L-17.00 -214.00Z" transform="translate(500 300) rotate(90)"/>
+      <path d="M0.00 -264.00L17.00 -214.00L0.00 -150.00L-17.00 -214.00Z" transform="translate(500 300) rotate(180)"/>
+      <path d="M0.00 -264.00L17.00 -214.00L0.00 -150.00L-17.00 -214.00Z" transform="translate(500 300) rotate(270)"/>
+    </g>
+    <g transform="translate(500 300) scale(0.30153 -0.30153) translate(-496 -376)">
+      <defs>
+        <mask id="arm-favicon" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="1000">
+          <rect x="-100" y="-100" width="1200" height="1000" fill="#fff"/>
+          <path d="M372.6 250L940 655L1100 655L1100 900L635.2 900Z" fill="#000"/>
+          <path d="M911.0 754.9L383.4 594.1L621.9 540.7L603.5 297.0Z" fill="#000" stroke="#000" stroke-width="60" stroke-linejoin="round"/>
+        </mask>
+      </defs>
+      <path d="M71 27 340 693Q352 720 377 720H535Q562 720 550 693L492 550L699 705Q719 720 740 720H933Q971 720 934 692L395 293Q385 286 382 276L281 27Q269 0 244 0H86Q59 0 71 27ZM440 279 593 393Q604 401 612 401Q623 401 626 388L689 29Q694 0 660 0H475Q453 0 450 20L418 241Q415 260 440 279Z" fill="#ffffff" mask="url(#arm-favicon)"/>
+      <path d="M911.0 754.9L383.4 594.1L621.9 540.7L603.5 297.0Z" fill="#fbbf24" stroke="#fbbf24" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
