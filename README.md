@@ -30,6 +30,7 @@ Static GitHub Pages landing page for **Kedge Gear** — independent marine elect
 └── assets/
     ├── banner.svg / .png       # Official Kedge Gear social/OG banner
     ├── favicon.svg             # Square rounded navy badge favicon
+    ├── hero-water.jpg          # Pre-dawn lake horizon hero backdrop
     ├── logo.svg                # Stacked brand lockup
     ├── logo-mark.svg           # Navy compass-K mark
     ├── logo-mark-white.svg     # Transparent white/amber compass-K mark

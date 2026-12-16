@@ -1,9 +1,7 @@
 /**
  * Kedge Gear Landing Page Interactions
- * - Sticky header scroll state
- * - Accessible mobile navigation drawer (ARIA + Escape key)
- * - Interactive product category filtering
- * - Product "Get Updates" quick-select wiring into the waitlist form
+ * - Floating header scroll state
+ * - Subtle hero backdrop parallax (disabled on prefers-reduced-motion)
  * - Waitlist form validation, honeypot, Google Forms submission, and mailto fallback
  */
 
@@ -11,13 +9,8 @@
   'use strict';
 
   const header = document.getElementById('site-header');
-  const navToggle = document.getElementById('nav-toggle');
-  const mobileDrawer = document.getElementById('mobile-drawer');
-  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const productCards = document.querySelectorAll('.product-card');
-  const waitlistTriggers = document.querySelectorAll('.js-waitlist-trigger');
+  const heroSection = document.getElementById('top');
+  const heroBgImg = document.getElementById('hero-bg-img');
 
   const waitlistForm = document.getElementById('waitlist-form');
   const emailInput = document.getElementById('waitlist-email');
@@ -49,88 +42,40 @@
     footerYear.textContent = String(new Date().getFullYear());
   }
 
-  /* 1. Sticky Navbar Scroll State */
-  function syncHeaderScrollState() {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 16);
+  /* 1. Floating Navbar Scroll State & Subtle Hero Parallax */
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let ticking = false;
+
+  function updateScrollEffects() {
+    ticking = false;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+
+    if (header) {
+      header.classList.toggle('is-scrolled', scrollY > 24);
+    }
+
+    if (heroBgImg && heroSection && !prefersReducedMotion.matches) {
+      const heroHeight = heroSection.offsetHeight || window.innerHeight;
+      if (scrollY <= heroHeight) {
+        const offset = Math.min(scrollY * 0.18, 96);
+        heroBgImg.style.transform = 'translate3d(0, ' + offset.toFixed(1) + 'px, 0)';
+      }
+    } else if (heroBgImg) {
+      heroBgImg.style.transform = '';
+    }
   }
 
-  window.addEventListener('scroll', syncHeaderScrollState, { passive: true });
-  syncHeaderScrollState();
-
-  /* 2. Mobile Navigation Drawer */
-  function setDrawerOpen(isOpen) {
-    if (!navToggle || !mobileDrawer) return;
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-    navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-    mobileDrawer.hidden = !isOpen;
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateScrollEffects);
+    }
   }
 
-  if (navToggle && mobileDrawer) {
-    navToggle.addEventListener('click', function () {
-      const currentlyOpen = navToggle.getAttribute('aria-expanded') === 'true';
-      setDrawerOpen(!currentlyOpen);
-    });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  updateScrollEffects();
 
-    mobileNavLinks.forEach(function (link) {
-      link.addEventListener('click', function () {
-        setDrawerOpen(false);
-      });
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
-        setDrawerOpen(false);
-        navToggle.focus();
-      }
-    });
-  }
-
-  /* 3. Product Category Filtering */
-  filterButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      const selectedFilter = button.getAttribute('data-filter') || 'all';
-
-      filterButtons.forEach(function (btn) {
-        const isCurrent = btn === button;
-        btn.classList.toggle('is-active', isCurrent);
-        btn.setAttribute('aria-selected', String(isCurrent));
-      });
-
-      productCards.forEach(function (card) {
-        const categories = (card.getAttribute('data-category') || '').split(/\s+/);
-        const matches = selectedFilter === 'all' || categories.includes(selectedFilter);
-        card.hidden = !matches;
-      });
-    });
-  });
-
-  /* 4. Product "Get Updates" Quick-Select Wiring */
-  waitlistTriggers.forEach(function (trigger) {
-    trigger.addEventListener('click', function () {
-      const interestKey = trigger.getAttribute('data-interest');
-      if (waitlistForm && interestKey) {
-        const targetCheckbox = waitlistForm.querySelector(
-          'input[name="interest"][value="' + interestKey + '"]'
-        );
-        if (targetCheckbox) {
-          targetCheckbox.checked = true;
-        }
-      }
-
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      if (emailInput) {
-        window.setTimeout(function () {
-          emailInput.focus({ preventScroll: true });
-        }, 350);
-      }
-    });
-  });
-
-  /* 5. Waitlist Form Handling */
+  /* 2. Waitlist Form Handling */
   function showStatus(type, htmlContent) {
     if (!formStatus) return;
     formStatus.className = 'form-status ' + (type === 'error' ? 'is-error' : 'is-success');
