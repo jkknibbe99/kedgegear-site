@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Kedge Gear — kedgegear.com" width="760">
+  <img src="assets/banner-readme.svg" alt="Kedge Gear — kedgegear.com" width="760">
 </p>
 
 # Kedge Gear (`kedgegear.com`)
@@ -29,6 +29,7 @@ Static GitHub Pages landing page for **Kedge Gear** — independent marine elect
 │   └── main.js                 # Nav drawer, product filters, waitlist wiring & endpoint hook
 └── assets/
     ├── banner.svg / .png       # Official Kedge Gear social/OG banner
+    ├── banner-readme.svg       # Slim wide banner for README header
     ├── favicon.svg             # Square rounded navy badge favicon
     ├── hero-water.jpg          # Pre-dawn lake horizon hero backdrop
     ├── logo.svg                # Stacked brand lockup
