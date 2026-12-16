@@ -53,4 +53,4 @@ Then open `http://localhost:8080/` in your browser.
 
 1. Push to GitHub and enable **Settings → Pages → Deploy from a branch** (`main` / root `/`).
 2. [`CNAME`](CNAME) is configured for `kedgegear.com` with GitHub Pages enabled on `main` (`/`).
-3. To connect a hosted form backend later, set `WAITLIST_ENDPOINT` in [`js/main.js`](js/main.js) to your Formspree or Web3Forms URL.
+3. The waitlist form submits to Google Forms via `GOOGLE_FORM` in [`js/main.js`](js/main.js).

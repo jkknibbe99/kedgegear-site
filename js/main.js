@@ -4,7 +4,7 @@
  * - Accessible mobile navigation drawer (ARIA + Escape key)
  * - Interactive product category filtering
  * - Product "Get Updates" quick-select wiring into the waitlist form
- * - Waitlist form validation, confirmation UI, mailto fallback, and endpoint hook
+ * - Waitlist form validation, honeypot, Google Forms submission, and mailto fallback
  */
 
 (function () {
@@ -22,13 +22,19 @@
   const waitlistForm = document.getElementById('waitlist-form');
   const emailInput = document.getElementById('waitlist-email');
   const noteInput = document.getElementById('waitlist-note');
+  const honeypotInput = document.getElementById('waitlist-website');
+  const submitBtn = document.getElementById('waitlist-submit');
   const formStatus = document.getElementById('form-status');
   const footerYear = document.getElementById('footer-year');
 
-  // Optional static form backend endpoint (e.g., Formspree or Web3Forms).
-  // Leave empty to use local confirmation + pre-filled mailto:support@kedgegear.com fallback.
-  // Example Formspree: const WAITLIST_ENDPOINT = 'https://formspree.io/f/your-form-id';
-  const WAITLIST_ENDPOINT = '';
+  const GOOGLE_FORM = {
+    actionUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScnAdLJYNM7vF5aqVci6Z4crMj4CXs3fMnGlAC-dx__0qO0cQ/formResponse',
+    entries: {
+      email: 'entry.1475996165',
+      interests: 'entry.1155578555',
+      note: 'entry.2141863263'
+    }
+  };
 
   const INTEREST_LABELS = {
     'autopilot': 'Kedge Autopilot',
@@ -179,48 +185,54 @@
       );
       const mailtoHref = 'mailto:support@kedgegear.com?subject=' + mailtoSubject + '&body=' + mailtoBody;
 
-      // Hook for Formspree / Web3Forms endpoint when configured
-      if (WAITLIST_ENDPOINT) {
-        try {
-          const response = await fetch(WAITLIST_ENDPOINT, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-              email: email,
-              interests: selectedInterests,
-              note: note
-            })
-          });
-
-          if (!response.ok) {
-            throw new Error('Request failed with status ' + response.status);
-          }
-
-          showStatus(
-            'success',
-            '<strong>You are on the Kedge Gear launch list.</strong> We noted your interest in ' +
-              escapeHtml(interestsText) + '.'
-          );
-          waitlistForm.reset();
-          return;
-        } catch (_err) {
-          showStatus(
-            'error',
-            'We could not reach the signup endpoint right now. <a href="' + mailtoHref + '">Send your request via email</a> to support@kedgegear.com.'
-          );
-          return;
-        }
+      // Silent spam trap: pretend success without submitting if honeypot field is filled
+      if (honeypotInput && honeypotInput.value.trim() !== '') {
+        showStatus(
+          'success',
+          "<strong>You're on the Kedge Gear launch list.</strong> We noted your interest in " +
+            escapeHtml(interestsText) + '.'
+        );
+        waitlistForm.reset();
+        return;
       }
 
-      showStatus(
-        'success',
-        '<strong>Request prepared for ' + escapeHtml(email) + '.</strong> Interest noted: ' +
-          escapeHtml(interestsText) +
-          '. Static launch confirmation recorded — <a href="' + mailtoHref + '">open pre-filled email to support@kedgegear.com</a> to send directly.'
-      );
+      const params = new URLSearchParams();
+      params.set(GOOGLE_FORM.entries.email, email);
+      params.set(GOOGLE_FORM.entries.interests, interestsText);
+      if (note) {
+        params.set(GOOGLE_FORM.entries.note, note);
+      }
+
+      const originalBtnText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      try {
+        await fetch(GOOGLE_FORM.actionUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: params
+        });
+
+        showStatus(
+          'success',
+          "<strong>You're on the Kedge Gear launch list.</strong> We noted your interest in " +
+            escapeHtml(interestsText) + '.'
+        );
+        waitlistForm.reset();
+      } catch (_err) {
+        showStatus(
+          'error',
+          'We could not submit right now. <a href="' + mailtoHref + '">Send your request via email</a> to support@kedgegear.com.'
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     });
   }
 })();
