@@ -174,7 +174,7 @@
       const mailtoBody = encodeURIComponent(
         'Email: ' + email +
         '\nInterested In: ' + interestsText +
-        (note ? '\nBoat / Motor Setup: ' + note : '') +
+        (note ? '\nComments / Notes: ' + note : '') +
         '\n'
       );
       const mailtoHref = 'mailto:support@kedgegear.com?subject=' + mailtoSubject + '&body=' + mailtoBody;
