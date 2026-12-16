@@ -24,18 +24,8 @@
     actionUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScnAdLJYNM7vF5aqVci6Z4crMj4CXs3fMnGlAC-dx__0qO0cQ/formResponse',
     entries: {
       email: 'entry.1475996165',
-      interests: 'entry.1155578555',
       note: 'entry.2141863263'
     }
-  };
-
-  const INTEREST_LABELS = {
-    'autopilot': 'Kedge Autopilot',
-    'diy-kits': 'DIY Controller Kits',
-    'winches': 'Electric Anchor Winches',
-    'rod-holders': 'Rod Holders & Track Hardware',
-    'planer-boards': 'Planer Boards',
-    'reels': 'Fishing Reels'
   };
 
   if (footerYear) {
@@ -83,14 +73,6 @@
     formStatus.hidden = false;
   }
 
-  function escapeHtml(text) {
-    return String(text)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
   if (waitlistForm && emailInput) {
     emailInput.addEventListener('input', function () {
       emailInput.removeAttribute('aria-invalid');
@@ -110,40 +92,25 @@
         return;
       }
 
-      const checkedBoxes = Array.from(
-        waitlistForm.querySelectorAll('input[name="interest"]:checked')
-      );
-      const selectedInterests = checkedBoxes.map(function (box) {
-        return INTEREST_LABELS[box.value] || box.value;
-      });
-
-      const interestsText = selectedInterests.length
-        ? selectedInterests.join(', ')
-        : 'General Kedge Gear Launch Updates';
-
-      const mailtoSubject = encodeURIComponent('Kedge Gear Launch List: ' + interestsText);
+      const mailtoSubject = encodeURIComponent('Kedge Gear Launch List Signup');
       const mailtoBody = encodeURIComponent(
         'Email: ' + email +
-        '\nInterested In: ' + interestsText +
         (note ? '\nComments / Notes: ' + note : '') +
         '\n'
       );
       const mailtoHref = 'mailto:support@kedgegear.com?subject=' + mailtoSubject + '&body=' + mailtoBody;
 
+      const successHtml = "<strong>You're on the Kedge Gear launch list.</strong> We'll notify you as soon as our first gear drops.";
+
       // Silent spam trap: pretend success without submitting if honeypot field is filled
       if (honeypotInput && honeypotInput.value.trim() !== '') {
-        showStatus(
-          'success',
-          "<strong>You're on the Kedge Gear launch list.</strong> We noted your interest in " +
-            escapeHtml(interestsText) + '.'
-        );
+        showStatus('success', successHtml);
         waitlistForm.reset();
         return;
       }
 
       const params = new URLSearchParams();
       params.set(GOOGLE_FORM.entries.email, email);
-      params.set(GOOGLE_FORM.entries.interests, interestsText);
       if (note) {
         params.set(GOOGLE_FORM.entries.note, note);
       }
@@ -161,11 +128,7 @@
           body: params
         });
 
-        showStatus(
-          'success',
-          "<strong>You're on the Kedge Gear launch list.</strong> We noted your interest in " +
-            escapeHtml(interestsText) + '.'
-        );
+        showStatus('success', successHtml);
         waitlistForm.reset();
       } catch (_err) {
         showStatus(

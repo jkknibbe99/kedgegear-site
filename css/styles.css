@@ -508,63 +508,6 @@ ul {
   gap: 1rem;
 }
 
-.interest-fieldset {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.interest-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.interest-pill {
-  position: relative;
-  display: inline-flex;
-  cursor: pointer;
-}
-
-.interest-pill input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
-
-.interest-pill span {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.42rem 0.9rem;
-  border-radius: 999px;
-  background: rgba(8, 20, 38, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: var(--slate-300);
-  font-size: 0.82rem;
-  font-weight: 500;
-  line-height: 1.25;
-  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
-}
-
-.interest-pill:hover span {
-  border-color: rgba(251, 191, 36, 0.5);
-  color: var(--white);
-}
-
-.interest-pill input:checked + span {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: var(--navy-abyss);
-  font-weight: 700;
-}
-
-.interest-pill input:focus-visible + span {
-  outline: 2px solid var(--amber);
-  outline-offset: 2px;
-}
-
 .form-field {
   display: flex;
   flex-direction: column;
