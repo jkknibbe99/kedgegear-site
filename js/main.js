@@ -26,17 +26,17 @@
   const footerYear = document.getElementById('footer-year');
 
   // Optional static form backend endpoint (e.g., Formspree or Web3Forms).
-  // Leave empty to use local confirmation + pre-filled mailto:hello@kedgegear.com fallback.
+  // Leave empty to use local confirmation + pre-filled mailto:support@kedgegear.com fallback.
   // Example Formspree: const WAITLIST_ENDPOINT = 'https://formspree.io/f/your-form-id';
   const WAITLIST_ENDPOINT = '';
 
   const INTEREST_LABELS = {
     'autopilot': 'Kedge Autopilot',
+    'diy-kits': 'DIY Controller Kits',
     'winches': 'Electric Anchor Winches',
-    'rod-holders': 'Machined Rod Holders',
+    'rod-holders': 'Rod Holders & Track Hardware',
     'planer-boards': 'Planer Boards',
-    'track-hardware': 'Modular Track & Mounting Hardware',
-    'power-modules': 'Marine Power & Control Modules'
+    'reels': 'Fishing Reels'
   };
 
   if (footerYear) {
@@ -177,7 +177,7 @@
         (note ? '\nBoat / Motor Setup: ' + note : '') +
         '\n'
       );
-      const mailtoHref = 'mailto:hello@kedgegear.com?subject=' + mailtoSubject + '&body=' + mailtoBody;
+      const mailtoHref = 'mailto:support@kedgegear.com?subject=' + mailtoSubject + '&body=' + mailtoBody;
 
       // Hook for Formspree / Web3Forms endpoint when configured
       if (WAITLIST_ENDPOINT) {
@@ -209,7 +209,7 @@
         } catch (_err) {
           showStatus(
             'error',
-            'We could not reach the signup endpoint right now. <a href="' + mailtoHref + '">Send your request via email</a> to hello@kedgegear.com.'
+            'We could not reach the signup endpoint right now. <a href="' + mailtoHref + '">Send your request via email</a> to support@kedgegear.com.'
           );
           return;
         }
@@ -219,7 +219,7 @@
         'success',
         '<strong>Request prepared for ' + escapeHtml(email) + '.</strong> Interest noted: ' +
           escapeHtml(interestsText) +
-          '. Static launch confirmation recorded — <a href="' + mailtoHref + '">open pre-filled email to hello@kedgegear.com</a> to send directly.'
+          '. Static launch confirmation recorded — <a href="' + mailtoHref + '">open pre-filled email to support@kedgegear.com</a> to send directly.'
       );
     });
   }

@@ -700,11 +700,6 @@ dl {
   display: none;
 }
 
-.product-card-flagship {
-  border-color: rgba(19, 44, 80, 0.38);
-  box-shadow: 0 18px 40px -18px rgba(19, 44, 80, 0.28);
-}
-
 .product-card-top {
   display: flex;
   align-items: flex-start;
@@ -740,11 +735,6 @@ dl {
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-}
-
-.badge-flagship {
-  background-color: var(--navy-primary);
-  color: var(--amber);
 }
 
 .badge-dev {
