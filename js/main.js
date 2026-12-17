@@ -14,7 +14,6 @@
 
   const waitlistForm = document.getElementById('waitlist-form');
   const emailInput = document.getElementById('waitlist-email');
-  const interestsOtherInput = document.getElementById('waitlist-interests-other');
   const noteInput = document.getElementById('waitlist-note');
   const honeypotInput = document.getElementById('waitlist-website');
   const submitBtn = document.getElementById('waitlist-submit');
@@ -90,10 +89,6 @@
           return el.value.trim();
         }
       ).filter(Boolean);
-      const otherInterest = interestsOtherInput ? interestsOtherInput.value.trim() : '';
-      if (otherInterest) {
-        selectedInterests.push(otherInterest);
-      }
       const interestsText = selectedInterests.join(', ');
       const note = noteInput ? noteInput.value.trim() : '';
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
