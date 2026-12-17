@@ -14,6 +14,7 @@
 
   const waitlistForm = document.getElementById('waitlist-form');
   const emailInput = document.getElementById('waitlist-email');
+  const interestsOtherInput = document.getElementById('waitlist-interests-other');
   const noteInput = document.getElementById('waitlist-note');
   const honeypotInput = document.getElementById('waitlist-website');
   const submitBtn = document.getElementById('waitlist-submit');
@@ -24,6 +25,7 @@
     actionUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScnAdLJYNM7vF5aqVci6Z4crMj4CXs3fMnGlAC-dx__0qO0cQ/formResponse',
     entries: {
       email: 'entry.1475996165',
+      interests: 'entry.1155578555',
       note: 'entry.2141863263'
     }
   };
@@ -82,6 +84,17 @@
       event.preventDefault();
 
       const email = emailInput.value.trim();
+      const selectedInterests = Array.from(
+        waitlistForm.querySelectorAll('input[name="interest"]:checked'),
+        function (el) {
+          return el.value.trim();
+        }
+      ).filter(Boolean);
+      const otherInterest = interestsOtherInput ? interestsOtherInput.value.trim() : '';
+      if (otherInterest) {
+        selectedInterests.push(otherInterest);
+      }
+      const interestsText = selectedInterests.join(', ');
       const note = noteInput ? noteInput.value.trim() : '';
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -95,6 +108,7 @@
       const mailtoSubject = encodeURIComponent('Kedge Gear Launch List Signup');
       const mailtoBody = encodeURIComponent(
         'Email: ' + email +
+        (interestsText ? '\nInterested In: ' + interestsText : '') +
         (note ? '\nComments / Notes: ' + note : '') +
         '\n'
       );
@@ -111,6 +125,9 @@
 
       const params = new URLSearchParams();
       params.set(GOOGLE_FORM.entries.email, email);
+      if (interestsText) {
+        params.set(GOOGLE_FORM.entries.interests, interestsText);
+      }
       if (note) {
         params.set(GOOGLE_FORM.entries.note, note);
       }
